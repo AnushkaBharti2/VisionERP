@@ -19,7 +19,9 @@
   <a href="#-getting-started">Setup</a> •
   <a href="#-api-reference">API</a> •
   <a href="#-roadmap">Roadmap</a>
-</p></div>01 / overview
+</p></div>01 /
+🚀 Project Overview
+
 VisionERP is an AI-enabled Enterprise Resource Planning platform designed to bring essential organizational workflows into one system.
 
 It combines a React + TypeScript frontend, a Java Spring Boot backend, PostgreSQL persistence, and a separate Python-based computer-vision service. The platform brings together employee and department management, attendance, visitor registration, dashboard analytics, notifications, audit logging, and an extensible AI-assistant layer.
@@ -39,7 +41,8 @@ Containerization	Docker, Docker Compose
 CI	GitHub Actions
 
 
-02 / features
+✨ Key Features
+
 <table>
 <tr>
 <td width="50%" valign="top">🔐 Authentication & Authorization
@@ -103,8 +106,8 @@ CI	GitHub Actions
 </table>Auditability
 Important enterprise operations can be recorded with details such as the acting user, action, affected entity, entity ID, timestamp, and relevant operation details. This creates a traceable record of system activity.
 Implementation note: The current AI assistant uses deterministic intent routing and backend tools; it does not currently call a live external LLM. The computer-vision service performs face detection and image analysis, not biometric identity recognition.
+🏗️ 03. Architecture
 
-03 / architecture
 VisionERP uses a separated frontend, backend, database, and AI-service architecture.
 ```mermaid
 flowchart TB
@@ -206,7 +209,9 @@ flowchart TD
     class G,H output;
 ```
 The assistant is intentionally separated from the business APIs. This provides an extension point for future LLM integration without coupling the core ERP workflows to a particular model provider.
-04 / technology-stack
+
+🛠️ 04. Technology Stack
+
 <div align="center">Frontend
 <img src="https://skillicons.dev/icons?i=react,ts,vite,html,css" alt="React TypeScript Vite HTML CSS"/>Backend
 <img src="https://skillicons.dev/icons?i=java,spring,maven" alt="Java Spring Maven"/>Data & AI
@@ -234,7 +239,8 @@ Docker Compose	Multi-service local orchestration
 GitHub Actions	Continuous integration checks
 
 
-05 / repository-structure
+📂 05. Repository Structure
+
 VisionERP/
 │
 ├── .github/
@@ -268,7 +274,9 @@ VisionERP/
 ├── LICENSE
 ├── docker-compose.yml
 └── README.md
-06 / getting-started
+
+⚙️ 06. Getting Started
+
 Prerequisites
 Install the following before running the project locally:
 Dependency	Version / Requirement
@@ -350,7 +358,9 @@ If Docker Desktop and the required virtualization support are available:
 docker compose up --build
 Stop the services:
 docker compose down
-07 / api-reference
+
+🔌 07. API Reference
+
 The Spring Boot backend exposes REST APIs for the platform's main enterprise modules.
 Module	Responsibility
 Authentication	Login and authentication
@@ -369,7 +379,9 @@ Once the backend is running:
 - Swagger UI: http://localhost:8080/swagger-ui/index.html
 - OpenAPI JSON: http://localhost:8080/v3/api-docs
 Use Swagger UI to inspect the available endpoints, request schemas, and responses exposed by the running backend.
-08 / database-design
+
+🗄️ 08. Database Design
+
 VisionERP uses PostgreSQL as its primary relational datastore.
 
 Persistence technologies
@@ -385,7 +397,9 @@ Core domain entities
 - Notification
 - AuditLog
 Schema changes are version-controlled through Flyway migrations, helping keep database evolution organized across development environments.
-09 / security-and-engineering
+
+🔐 09. Security and Engineering
+
 Security and maintainability are considered across the application layers.
 Concern	Implementation
 Authentication	JWT-based stateless authentication
@@ -400,14 +414,18 @@ Dependency checks	CI security checks
 
 Production hardening considerations
 Before production deployment, the system should also be configured with HTTPS/TLS, secure secret management, restricted CORS origins, restricted actuator endpoints, production-grade database credentials, rate limiting, centralized logging, and infrastructure monitoring.
-10 / current-limitations
+
+⚠️ 10. Current Limitations
+
 VisionERP is an evolving portfolio project. The following boundaries are documented to distinguish implemented functionality from future extensions:
 - The AI assistant currently uses deterministic intent routing rather than a live LLM.
 - The computer-vision service currently performs face detection and image analysis; it does not perform biometric identity recognition.
 - Some analytics trend values are demonstration values until sufficient historical data is accumulated.
 - The attendance workflow currently focuses on check-in; a complete checkout workflow can be extended.
 - Production deployment requires additional infrastructure and security hardening.
-11 / roadmap
+
+🗺️ 11. Roadmap
+
 The following improvements are planned extension areas:
 - [ ] Integrate an LLM-powered enterprise assistant
 - [ ] Expand AI tool and function calling
@@ -420,7 +438,9 @@ The following improvements are planned extension areas:
 - [ ] Add production deployment configuration
 - [ ] Extend computer-vision workflows where appropriate
 - [ ] Improve frontend component modularity
-12 / engineering-highlights
+
+💡 12. Engineering Highlights
+
 VisionERP brings several software-engineering concepts together in one application:
 ```mermaid
 mindmap
@@ -451,7 +471,9 @@ mindmap
       CI Checks
 ```
 The central engineering decision is separation of concerns: enterprise business logic remains in the Java backend, while computer-vision functionality runs as an independent Python service. This allows the two components to evolve without tightly coupling their dependencies.
-13 / contributing
+
+🤝 13. Contributing
+
 Contributions, suggestions, and improvements are welcome.
 1. Fork the repository.
 2. Create a feature branch.
@@ -463,7 +485,9 @@ git add .
 git commit -m "Add your feature"
 git push origin feature/your-feature
 Please review [CONTRIBUTING.md](CONTRIBUTING.md) for additional guidelines.
-14 / license
+
+📄 14. License
+
 This project is distributed under the MIT License. See LICENSE for the full license text.
 <div align="center">Built by Anushka Bharti
 B.Tech CSE (AI & ML) · Software Engineering · Java · AI/ML · Backend Development
@@ -481,3 +505,5 @@ If you find VisionERP interesting, consider giving the repository a ⭐
 Consider starring the repository and exploring the implementation.
 
 VisionERP — Enterprise management with a foundation for AI-powered workflows.
+
+👩‍💻 Built by Anushka Bharti
